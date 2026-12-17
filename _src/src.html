@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>נהוראי אבייב · עורך וידאו לעסקים</title>
+<meta name="claude:search" content="מסך פתיחה של אתר לעורך וידאו. אנימציה קצרה של חיתוכים מהעבודות שלו, ואחריה קשת של כרטיסי סרטונים מאחורי העורך, כותרת וכפתור וואטסאפ. לחיצה על כרטיס פותחת את העבודה בנגן.">
+<meta name="description" content="עורך וידאו לעסקים שרוצים להיראות אחרת. הודעה בוואטסאפ, ונדבר.">
+<meta name="theme-color" content="#08070b">
+<style>
+@font-face{font-family:Secular;font-display:swap;src:url({{FONT:secular}}) format('woff2')}
+@font-face{font-family:Heebo;font-weight:400;font-display:swap;src:url({{FONT:heebo400}}) format('woff2')}
+@font-face{font-family:Heebo;font-weight:700;font-display:swap;src:url({{FONT:heebo700}}) format('woff2')}
+:root{
+ --bg:#08070b;--ink:#f4f1ec;--mute:#a49fae;--acc:#6c3af0;--line:#2a2633;
+ --h1:clamp(44px,11.6vw,76px);--h1b:clamp(28px,7.4vw,44px);--tx:clamp(17px,4.6vw,19px);
+ --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:96px;
+ --cw:min(116px,14vh);--step:calc(var(--cw) * .36);--drop:12px;--tilt:3deg;--base:calc(var(--me) * .8);--me:min(340px,40vh);
+ --ease:cubic-bezier(.16,1,.3,1)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:400 var(--tx)/1.65 Heebo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+
+/* ===== הפתיחה ===== */
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;isolation:isolate}
+.nm{position:absolute;top:var(--s3);right:var(--s3);font:400 20px/1 Secular;letter-spacing:.01em;z-index:6}
+.tx{position:absolute;top:max(72px,10vh);right:var(--s3);left:var(--s3);z-index:6;text-align:center}
+h1{font:400 var(--h1)/1.02 Secular;letter-spacing:-.015em}
+h1 span{display:block;font-size:var(--h1b);line-height:1.1;color:var(--mute);margin-top:var(--s1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:60px;padding:0 var(--s4);margin-top:var(--s3);border-radius:8px;background:var(--acc);color:#fff;font:700 18px Heebo;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.45);transition:transform .15s}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,.card:focus-visible,.lb button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* האור מלמעלה, ממש עדין */
+.beam{position:absolute;left:50%;top:0;width:min(150vw,1100px);height:100%;transform:translateX(-50%);z-index:0;pointer-events:none;
+ background:radial-gradient(55% 80% at 50% 0,rgba(214,206,255,.13),rgba(214,206,255,.04) 55%,transparent 85%);
+ clip-path:polygon(43% 0,57% 0,90% 100%,10% 100%)}
+
+/* קשת העבודות */
+.stage{position:absolute;inset:0;z-index:2;pointer-events:none}
+.card{position:absolute;left:50%;bottom:var(--base);width:var(--cw);aspect-ratio:9/16;padding:0;border:1.5px solid rgba(244,241,236,.32);border-radius:12px;overflow:hidden;background:#111 center/cover;cursor:pointer;pointer-events:auto;
+ box-shadow:0 18px 44px rgba(0,0,0,.6);z-index:calc(10 - var(--k));
+ transform:translateX(calc(-50% + var(--a) * var(--step))) translateY(calc(var(--k) * var(--drop))) rotate(calc(var(--a) * var(--tilt))) scale(calc(1 - var(--k) * .04));
+ transition:transform .8s var(--ease) calc(var(--k) * 70ms),opacity .35s ease calc(var(--k) * 70ms)}
+.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card[data-a="0"]{border-color:rgba(244,241,236,.6)}
+
+/* נהוראי, מקדימה */
+.me{position:absolute;left:50%;bottom:0;width:var(--me);transform:translateX(-50%);z-index:20;pointer-events:none;
+ -webkit-mask:linear-gradient(#000 72%,transparent 99%);mask:linear-gradient(#000 72%,transparent 99%);transition:transform .9s var(--ease),opacity .6s}
+.me img{width:100%;height:auto}
+
+/* מצב לפני האנימציה (רק כש-JS רץ) */
+.js .pre .card{opacity:0;transform:translateX(-50%) translateY(30px) rotate(0) scale(.92)}
+.js .pre .card[data-a="0"]{opacity:0;transform:translateX(-50%)}
+.js .pre .me{opacity:0;transform:translateX(-50%) translateY(60px)}
+.js .pre .tx>*,.js .pre .nm{opacity:0;transform:translateY(24px)}
+.tx>*,.nm{transition:transform .8s var(--ease),opacity .6s}
+.tx>.btn{transition-delay:.12s}
+
+/* ===== האינטרו: חיתוכים מהעבודות, והאחרון נוחת בקשת ===== */
+#intro{position:fixed;inset:0;z-index:50;background:#000;display:none}
+.js #intro{display:block}
+#intro .fr{position:absolute;inset:0;overflow:hidden;background:#000}
+#intro img{width:100%;height:100%;object-fit:cover}
+#intro .sk{position:absolute;bottom:var(--s3);left:50%;transform:translateX(-50%);background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:6px 16px;font:400 14px Heebo;cursor:pointer;z-index:2}
+
+/* נגן העבודה המלאה */
+.lb{position:fixed;inset:0;z-index:60;background:rgba(5,4,8,.94);display:flex;align-items:center;justify-content:center;padding:var(--s3)}
+.lb[hidden]{display:none}
+.lb video{max-height:86vh;max-height:86svh;width:auto;max-width:100%;aspect-ratio:9/16;background:#000;border-radius:8px}
+.lb button{position:absolute;top:var(--s2);left:var(--s2);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font:400 26px/1 Heebo;cursor:pointer}
+
+@media (min-width:900px){
+ :root{--cw:min(190px,21vh);--step:calc(var(--cw) * .74);--drop:18px;--tilt:3.5deg;--me:min(440px,38vh)}
+ .tx{top:max(64px,8vh)}
+ .nm{top:32px;right:40px;font-size:24px}
+ #intro .fr{left:50%;right:auto;width:calc(100vh * 9 / 16);width:calc(100svh * 9 / 16);transform:translateX(-50%)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div id="intro" aria-hidden="true"><div class="fr"><img id="cut" src="{{IMG:k1}}" alt=""></div><button class="sk" type="button" tabindex="-1">דלגו</button></div>
+
+<main>
+<section class="hero pre" id="hero" aria-labelledby="h">
+ <div class="beam" aria-hidden="true"></div>
+ <div class="nm">נהוראי אבייב</div>
+ <div class="tx">
+  <h1 id="h">עורך וידאו לעסקים<span>שרוצים להיראות אחרת</span></h1>
+  <a class="btn" id="wa" href="https://wa.me/972505252616?text=%D7%94%D7%99%D7%99%20%D7%A0%D7%94%D7%95%D7%A8%D7%90%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A2%D7%A8%D7%99%D7%9B%D7%AA%20%D7%95%D7%99%D7%93%D7%90%D7%95%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." target="_blank" rel="noopener">לשלוח הודעה בוואטסאפ</a>
+ </div>
+ <div class="stage" id="stage">
+  <button class="card" type="button" data-a="0" data-w="w2" style="--a:0;--k:0;background-image:url({{IMG:k0}})" aria-label="לצפות בעבודה: פודקאסט עם כתוביות ואנימציות"><video id="cv" muted loop playsinline preload="metadata" poster="{{IMG:k0}}" src="v/c.mp4"></video></button>
+  <button class="card" type="button" data-a="1" data-w="w0" style="--a:1;--k:1;background-image:url({{IMG:k1}})" aria-label="לצפות בעבודה: פרסומת בסגנון חקירה"></button>
+  <button class="card" type="button" data-a="-1" data-w="w1" style="--a:-1;--k:1;background-image:url({{IMG:k2}})" aria-label="לצפות בעבודה: ריל מדבר למצלמה"></button>
+  <button class="card" type="button" data-a="2" data-w="w0" style="--a:2;--k:2;background-image:url({{IMG:k3}})" aria-label="לצפות בעבודה: פרסומת בסגנון חקירה"></button>
+  <button class="card" type="button" data-a="-2" data-w="w2" style="--a:-2;--k:2;background-image:url({{IMG:k4}})" aria-label="לצפות בעבודה: פודקאסט עם כתוביות ואנימציות"></button>
+  <button class="card" type="button" data-a="3" data-w="w0" style="--a:3;--k:3;background-image:url({{IMG:k5}})" aria-label="לצפות בעבודה: פרסומת בסגנון חקירה"></button>
+  <button class="card" type="button" data-a="-3" data-w="w1" style="--a:-3;--k:3;background-image:url({{IMG:k6}})" aria-label="לצפות בעבודה: ריל מדבר למצלמה"></button>
+ </div>
+ <div class="me"><img src="{{IMG:me}}" alt="נהוראי אבייב" width="720" height="668"></div>
+</section>
+</main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="צפייה בעבודה"><button type="button" aria-label="סגירה">×</button><video id="lbv" controls playsinline preload="none"></video></div>
+
+<script>
+(function(){
+ var $=function(s){return document.querySelector(s)};
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var hero=$('#hero'),intro=$('#intro'),cv=$('#cv');
+ var CUTS=['{{IMG:k1}}','{{IMG:k2}}','{{IMG:k3}}','{{IMG:k4}}','{{IMG:k5}}','{{IMG:k6}}','{{IMG:k0}}'];
+ var finished=false;
+ function play(){if(!RM&&cv)cv.play().catch(function(){})}
+ function reveal(){if(finished)return;finished=true;hero.classList.remove('pre');intro.remove();play()}
+ if(RM){reveal();}
+ else{
+  var img=$('#cut'),fr=intro.querySelector('.fr'),i=0,STEP=160;
+  CUTS.forEach(function(s){var p=new Image();p.src=s});
+  var t=setInterval(function(){
+   i++;if(i<CUTS.length){img.src=CUTS[i];return}
+   clearInterval(t);land();
+  },STEP);
+  function land(){
+   if(finished)return;
+   var c=document.querySelector('.card[data-a="0"]').getBoundingClientRect(),r=fr.getBoundingClientRect();
+   fr.style.transform='none';fr.style.left=r.left+'px';fr.style.top=r.top+'px';fr.style.width=r.width+'px';fr.style.height=r.height+'px';fr.style.right='auto';fr.style.bottom='auto';
+   intro.style.transition='background .5s';intro.style.background='rgba(0,0,0,0)';
+   var a=fr.animate([{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'0px'},{left:c.left+'px',top:c.top+'px',width:c.width+'px',height:c.height+'px',borderRadius:'12px'}],{duration:650,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
+   setTimeout(function(){hero.classList.remove('pre')},380);
+   a.onfinish=function(){finished=true;intro.remove();play()};
+  }
+  intro.addEventListener('click',function(){clearInterval(t);reveal()});
+  addEventListener('keydown',function(e){if(!finished){clearInterval(t);reveal()}});
+  setTimeout(reveal,4000);
+ }
+ /* העבודה המלאה בנגן של הדפדפן */
+ var lb=$('#lb'),lbv=$('#lbv'),last=null;
+ function close(){lbv.pause();lbv.removeAttribute('src');lbv.load();lb.hidden=true;last&&last.focus();if(!RM)play()}
+ document.querySelectorAll('.card').forEach(function(b){b.addEventListener('click',function(){last=b;cv.pause();lbv.src='v/'+b.dataset.w+'.mp4';lb.hidden=false;lbv.play().catch(function(){});lb.querySelector('button').focus()})});
+ lb.querySelector('button').addEventListener('click',close);
+ lb.addEventListener('click',function(e){if(e.target===lb)close()});
+ addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close()});
+})();
+</script>
+</body>
+</html>
