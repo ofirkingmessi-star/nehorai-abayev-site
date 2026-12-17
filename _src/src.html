@@ -16,7 +16,7 @@
  --bg:#08070b;--ink:#f4f1ec;--mute:#a49fae;--acc:#6c3af0;--line:#2a2633;
  --h1:clamp(44px,11.6vw,76px);--h1b:clamp(28px,7.4vw,44px);--tx:clamp(17px,4.6vw,19px);
  --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:96px;
- --cw:min(116px,14vh);--step:calc(var(--cw) * .36);--drop:12px;--tilt:3deg;--base:calc(var(--me) * .8);--me:min(340px,40vh);
+ --cw:min(116px,14vh);--step:calc(var(--cw) * .36);--drop:12px;--tilt:3deg;--base:calc(var(--me) * .74);--cx:50%;--me:min(380px,45vh);
  --ease:cubic-bezier(.16,1,.3,1)
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -35,27 +35,28 @@ h1 span{display:block;font-size:var(--h1b);line-height:1.1;color:var(--mute);mar
 .btn:focus-visible,.card:focus-visible,.lb button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 /* האור מלמעלה, ממש עדין */
-.beam{position:absolute;left:50%;top:0;width:min(150vw,1100px);height:100%;transform:translateX(-50%);z-index:0;pointer-events:none;
+.beam{position:absolute;left:var(--cx);top:0;width:min(150vw,1100px);height:100%;transform:translateX(-50%);z-index:0;pointer-events:none;
  background:radial-gradient(55% 80% at 50% 0,rgba(214,206,255,.13),rgba(214,206,255,.04) 55%,transparent 85%);
  clip-path:polygon(43% 0,57% 0,90% 100%,10% 100%)}
 
 /* קשת העבודות */
 .stage{position:absolute;inset:0;z-index:2;pointer-events:none}
-.card{position:absolute;left:50%;bottom:var(--base);width:var(--cw);aspect-ratio:9/16;padding:0;border:1.5px solid rgba(244,241,236,.32);border-radius:12px;overflow:hidden;background:#111 center/cover;cursor:pointer;pointer-events:auto;
+.card{position:absolute;left:var(--cx);bottom:var(--base);width:var(--cw);aspect-ratio:9/16;padding:0;border:1.5px solid rgba(244,241,236,.32);border-radius:12px;overflow:hidden;background:#111 center/cover;cursor:pointer;pointer-events:auto;
  box-shadow:0 18px 44px rgba(0,0,0,.6);z-index:calc(10 - var(--k));
  transform:translateX(calc(-50% + var(--a) * var(--step))) translateY(calc(var(--k) * var(--drop))) rotate(calc(var(--a) * var(--tilt))) scale(calc(1 - var(--k) * .04));
  transition:transform .8s var(--ease) calc(var(--k) * 70ms),opacity .35s ease calc(var(--k) * 70ms)}
 .card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card[data-a="0"]{border-color:rgba(244,241,236,.6)}
+.card.on{border-color:rgba(244,241,236,.7)}
+.card.jump{transition:none!important;opacity:0!important}
 
 /* נהוראי, מקדימה */
-.me{position:absolute;left:50%;bottom:0;width:var(--me);transform:translateX(-50%);z-index:20;pointer-events:none;
+.me{position:absolute;left:var(--cx);bottom:0;width:var(--me);transform:translateX(-50%);z-index:20;pointer-events:none;
  -webkit-mask:linear-gradient(#000 72%,transparent 99%);mask:linear-gradient(#000 72%,transparent 99%);transition:transform .9s var(--ease),opacity .6s}
 .me img{width:100%;height:auto}
 
 /* מצב לפני האנימציה (רק כש-JS רץ) */
 .js .pre .card{opacity:0;transform:translateX(-50%) translateY(30px) rotate(0) scale(.92)}
-.js .pre .card[data-a="0"]{opacity:0;transform:translateX(-50%)}
+.js .pre .card.on{opacity:0;transform:translateX(-50%)}
 .js .pre .me{opacity:0;transform:translateX(-50%) translateY(60px)}
 .js .pre .tx>*,.js .pre .nm{opacity:0;transform:translateY(24px)}
 .tx>*,.nm{transition:transform .8s var(--ease),opacity .6s}
@@ -75,8 +76,11 @@ h1 span{display:block;font-size:var(--h1b);line-height:1.1;color:var(--mute);mar
 .lb button{position:absolute;top:var(--s2);left:var(--s2);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font:400 26px/1 Heebo;cursor:pointer}
 
 @media (min-width:900px){
- :root{--cw:min(190px,21vh);--step:calc(var(--cw) * .74);--drop:18px;--tilt:3.5deg;--me:min(440px,38vh)}
- .tx{top:max(64px,8vh)}
+ :root{--cw:min(200px,22vh);--step:calc(var(--cw) * .58);--drop:18px;--tilt:3.5deg;--me:min(560px,54vh);--base:calc(var(--me) * .8);--cx:29%}
+ .tx{top:50%;right:max(48px,6vw);left:auto;width:min(36vw,620px);transform:translateY(-50%);text-align:right}
+ .js .pre .tx>*{transform:translateY(24px)}
+ h1 span{margin-top:var(--s2)}
+ .btn{margin-top:var(--s4)}
  .nm{top:32px;right:40px;font-size:24px}
  #intro .fr{left:50%;right:auto;width:calc(100vh * 9 / 16);width:calc(100svh * 9 / 16);transform:translateX(-50%)}
 }
@@ -97,13 +101,13 @@ h1 span{display:block;font-size:var(--h1b);line-height:1.1;color:var(--mute);mar
   <a class="btn" id="wa" href="https://wa.me/972505252616?text=%D7%94%D7%99%D7%99%20%D7%A0%D7%94%D7%95%D7%A8%D7%90%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A2%D7%A8%D7%99%D7%9B%D7%AA%20%D7%95%D7%99%D7%93%D7%90%D7%95%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." target="_blank" rel="noopener">לשלוח הודעה בוואטסאפ</a>
  </div>
  <div class="stage" id="stage">
-  <button class="card" type="button" data-a="0" data-w="w2" style="--a:0;--k:0;background-image:url({{IMG:k0}})" aria-label="לצפות בעבודה: פודקאסט עם כתוביות ואנימציות"><video id="cv" muted loop playsinline preload="metadata" poster="{{IMG:k0}}" src="v/c.mp4"></video></button>
-  <button class="card" type="button" data-a="1" data-w="w0" style="--a:1;--k:1;background-image:url({{IMG:k1}})" aria-label="לצפות בעבודה: פרסומת בסגנון חקירה"></button>
-  <button class="card" type="button" data-a="-1" data-w="w1" style="--a:-1;--k:1;background-image:url({{IMG:k2}})" aria-label="לצפות בעבודה: ריל מדבר למצלמה"></button>
-  <button class="card" type="button" data-a="2" data-w="w0" style="--a:2;--k:2;background-image:url({{IMG:k3}})" aria-label="לצפות בעבודה: פרסומת בסגנון חקירה"></button>
-  <button class="card" type="button" data-a="-2" data-w="w2" style="--a:-2;--k:2;background-image:url({{IMG:k4}})" aria-label="לצפות בעבודה: פודקאסט עם כתוביות ואנימציות"></button>
-  <button class="card" type="button" data-a="3" data-w="w0" style="--a:3;--k:3;background-image:url({{IMG:k5}})" aria-label="לצפות בעבודה: פרסומת בסגנון חקירה"></button>
-  <button class="card" type="button" data-a="-3" data-w="w1" style="--a:-3;--k:3;background-image:url({{IMG:k6}})" aria-label="לצפות בעבודה: ריל מדבר למצלמה"></button>
+  <button class="card on" type="button" data-i="0" data-a="0" data-on="1" data-w="w2" style="--a:0;--k:0;background-image:url({{IMG:k0}})" aria-label="לצפות בעבודה: פודקאסט עם כתוביות ואנימציות"><video muted playsinline preload="auto" src="v/k0.mp4" poster="{{IMG:k0}}" aria-hidden="true"></video></button>
+  <button class="card" type="button" data-i="1" data-a="1" data-w="w0" style="--a:1;--k:1;background-image:url({{IMG:k1}})" aria-label="לצפות בעבודה: פרסומת בסגנון חקירה"><video muted playsinline preload="metadata" src="v/k1.mp4" poster="{{IMG:k1}}" aria-hidden="true"></video></button>
+  <button class="card" type="button" data-i="2" data-a="-1" data-w="w1" style="--a:-1;--k:1;background-image:url({{IMG:k2}})" aria-label="לצפות בעבודה: ריל מדבר למצלמה"><video muted playsinline preload="metadata" src="v/k2.mp4" poster="{{IMG:k2}}" aria-hidden="true"></video></button>
+  <button class="card" type="button" data-i="3" data-a="2" data-w="w0" style="--a:2;--k:2;background-image:url({{IMG:k3}})" aria-label="לצפות בעבודה: פרסומת בסגנון חקירה"><video muted playsinline preload="metadata" src="v/k3.mp4" poster="{{IMG:k3}}" aria-hidden="true"></video></button>
+  <button class="card" type="button" data-i="4" data-a="-2" data-w="w2" style="--a:-2;--k:2;background-image:url({{IMG:k4}})" aria-label="לצפות בעבודה: פודקאסט עם כתוביות ואנימציות"><video muted playsinline preload="metadata" src="v/k4.mp4" poster="{{IMG:k4}}" aria-hidden="true"></video></button>
+  <button class="card" type="button" data-i="5" data-a="3" data-w="w0" style="--a:3;--k:3;background-image:url({{IMG:k5}})" aria-label="לצפות בעבודה: פרסומת בסגנון חקירה"><video muted playsinline preload="metadata" src="v/k5.mp4" poster="{{IMG:k5}}" aria-hidden="true"></video></button>
+  <button class="card" type="button" data-i="6" data-a="-3" data-w="w1" style="--a:-3;--k:3;background-image:url({{IMG:k6}})" aria-label="לצפות בעבודה: ריל מדבר למצלמה"><video muted playsinline preload="metadata" src="v/k6.mp4" poster="{{IMG:k6}}" aria-hidden="true"></video></button>
  </div>
  <div class="me"><img src="{{IMG:me}}" alt="נהוראי אבייב" width="720" height="668"></div>
 </section>
@@ -115,11 +119,19 @@ h1 span{display:block;font-size:var(--h1b);line-height:1.1;color:var(--mute);mar
 (function(){
  var $=function(s){return document.querySelector(s)};
  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
- var hero=$('#hero'),intro=$('#intro'),cv=$('#cv');
+ var hero=$('#hero'),intro=$('#intro'),cards=[].slice.call(document.querySelectorAll('.card')),N=cards.length,cur=0,timer=null,hold=false;
+ function cv(){return cards[cur].querySelector('video')}
  var CUTS=['{{IMG:k1}}','{{IMG:k2}}','{{IMG:k3}}','{{IMG:k4}}','{{IMG:k5}}','{{IMG:k6}}','{{IMG:k0}}'];
  var finished=false;
- function play(){if(!RM&&cv)cv.play().catch(function(){})}
- function reveal(){if(finished)return;finished=true;hero.classList.remove('pre');intro.remove();play()}
+ function play(){if(RM)return;var v=cv();try{v.currentTime=0}catch(e){}v.play().catch(function(){})}
+ function place(){cards.forEach(function(c,i){var a=((i-cur)%N+N)%N;if(a>N/2)a-=N;var old=+c.dataset.a;
+  if(Math.abs(a-old)>1){c.classList.add('jump');c.offsetWidth;}
+  c.dataset.a=a;c.style.setProperty('--a',a);c.style.setProperty('--k',Math.abs(a));c.classList.toggle('on',a===0);
+  if(a!==0){var v=c.querySelector('video');v.pause()}
+  if(c.classList.contains('jump'))requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.remove('jump')})});});}
+ function next(){if(hold||document.hidden)return;cur=(cur+1)%N;place();play()}
+ function start(){if(RM||timer)return;timer=setInterval(next,2800)}
+ function reveal(){if(finished)return;finished=true;hero.classList.remove('pre');intro.remove();play();start()}
  if(RM){reveal();}
  else{
   var img=$('#cut'),fr=intro.querySelector('.fr'),i=0,STEP=160;
@@ -130,21 +142,22 @@ h1 span{display:block;font-size:var(--h1b);line-height:1.1;color:var(--mute);mar
   },STEP);
   function land(){
    if(finished)return;
-   var c=document.querySelector('.card[data-a="0"]').getBoundingClientRect(),r=fr.getBoundingClientRect();
+   var c=document.querySelector('.card.on').getBoundingClientRect(),r=fr.getBoundingClientRect();
    fr.style.transform='none';fr.style.left=r.left+'px';fr.style.top=r.top+'px';fr.style.width=r.width+'px';fr.style.height=r.height+'px';fr.style.right='auto';fr.style.bottom='auto';
    intro.style.transition='background .5s';intro.style.background='rgba(0,0,0,0)';
    var a=fr.animate([{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'0px'},{left:c.left+'px',top:c.top+'px',width:c.width+'px',height:c.height+'px',borderRadius:'12px'}],{duration:650,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'});
    setTimeout(function(){hero.classList.remove('pre')},380);
-   a.onfinish=function(){finished=true;intro.remove();play()};
+   a.onfinish=function(){finished=true;intro.remove();play();start()};
   }
   intro.addEventListener('click',function(){clearInterval(t);reveal()});
   addEventListener('keydown',function(e){if(!finished){clearInterval(t);reveal()}});
   setTimeout(reveal,4000);
  }
+ var st=$('#stage');st.addEventListener('mouseenter',function(){if(matchMedia('(hover:hover)').matches)hold=true});st.addEventListener('mouseleave',function(){if(lb.hidden)hold=false});
  /* העבודה המלאה בנגן של הדפדפן */
  var lb=$('#lb'),lbv=$('#lbv'),last=null;
- function close(){lbv.pause();lbv.removeAttribute('src');lbv.load();lb.hidden=true;last&&last.focus();if(!RM)play()}
- document.querySelectorAll('.card').forEach(function(b){b.addEventListener('click',function(){last=b;cv.pause();lbv.src='v/'+b.dataset.w+'.mp4';lb.hidden=false;lbv.play().catch(function(){});lb.querySelector('button').focus()})});
+ function close(){lbv.pause();lbv.removeAttribute('src');lbv.load();lb.hidden=true;hold=false;last&&last.focus();if(!RM)play()}
+ document.querySelectorAll('.card').forEach(function(b){b.addEventListener('click',function(){last=b;hold=true;cv().pause();lbv.src='v/'+b.dataset.w+'.mp4';lb.hidden=false;lbv.play().catch(function(){});lb.querySelector('button').focus()})});
  lb.querySelector('button').addEventListener('click',close);
  lb.addEventListener('click',function(e){if(e.target===lb)close()});
  addEventListener('keydown',function(e){if(e.key==='Escape'&&!lb.hidden)close()});
