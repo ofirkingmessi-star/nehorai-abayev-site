@@ -75,6 +75,8 @@ h1 span{display:block;font-size:var(--h1b);line-height:1.1;color:var(--mute);mar
 .lb video{max-height:86vh;max-height:86svh;width:auto;max-width:100%;aspect-ratio:9/16;background:#000;border-radius:8px}
 .lb button{position:absolute;top:var(--s2);left:var(--s2);width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;font:400 26px/1 Heebo;cursor:pointer}
 
+@media (min-width:600px) and (max-width:899px){:root{--cw:min(150px,18vh);--step:calc(var(--cw) * .52);--me:min(430px,47vh)}.tx{top:max(48px,7vh)}}
+@media (min-width:600px) and (max-width:899px) and (orientation:landscape){:root{--cw:min(130px,15vh);--me:min(360px,42vh);--base:calc(var(--me) * .7)}}
 @media (min-width:900px){
  :root{--cw:min(200px,22vh);--step:calc(var(--cw) * .58);--drop:18px;--tilt:3.5deg;--me:min(560px,54vh);--base:calc(var(--me) * .8);--cx:29%}
  .tx{top:50%;right:max(48px,6vw);left:auto;width:min(36vw,620px);transform:translateY(-50%);text-align:right}

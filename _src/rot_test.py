@@ -7,7 +7,7 @@ JS="""()=>{const b=document.querySelector('.btn').getBoundingClientRect(),h=docu
  meTop:Math.round(me.top),meW:Math.round(me.width),btnH:Math.round(b.height),h1:Math.round(h.bottom),on:on.dataset.i,playing:!on.querySelector('video').paused,hs:document.documentElement.scrollWidth>innerWidth,vs:document.documentElement.scrollHeight>innerHeight+1}}"""
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
-    for W,H in [(360,740),(390,844),(412,915),(1280,720),(1366,768),(1920,1080)]:
+    for W,H in [(800,702),(768,1024),(390,844),(1366,768)]:
         pg=b.new_page(viewport={'width':W,'height':H});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
         pg.goto(u);pg.wait_for_timeout(2600);r1=pg.evaluate(JS);pg.screenshot(path=f'/home/claude/n/r_{W}.png')
         pg.wait_for_timeout(3000);r2=pg.evaluate(JS)
